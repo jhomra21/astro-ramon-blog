@@ -2,6 +2,16 @@
 
 This file tracks notable repository state, implementation work, cleanup reviews, and validation results. Keep entries in reverse chronological order with the newest date first.
 
+## 2026-12-06
+
+### Work completed
+
+- Updated the PostJr post to match postjr.com. An AEO audit found ChatGPT quoting the post's old wording: it read "coming soon" networks, Cursor, and unlisted features as gaps. The post now says TikTok, Threads, Instagram, and Pinterest are built and await approval, names the MCP address and its 53 tools, drops Cursor, lists webhooks, recurring posts, threads, review links, analytics, and feeds, states what PostJr does not do, and gives all three plans with yearly prices. Added `updatedDate`.
+
+### Validation
+
+- `bun run lint` passed with 0 warnings and 0 errors; `bun run build:site` built 24 pages.
+
 ## 2026-11-25
 
 ### Work completed

@@ -2,6 +2,7 @@
 title: 'PostJr: Social media scheduling for you and your AI agent'
 description: 'A social media scheduler that publishes from Cloudflare at the time you pick, with no browser open. People use the web app; agents and scripts use the same API through MCP, REST, and a CLI.'
 pubDate: '2026-10-26'
+updatedDate: '2026-12-06'
 heroImage: '/src/assets/images/postjr-landing-page.png'
 isProject: true
 projectUrl: 'https://postjr.com'
@@ -14,7 +15,7 @@ techStack: [
     { name: 'Durable Objects', description: 'One alarm per workspace that publishes posts on time' },
     { name: 'D1 + R2', description: 'Posts and publication state in D1, uploaded media in R2' },
     { name: 'Effect 4', description: 'One typed API contract shared by the server and every client' },
-    { name: 'MCP', description: 'Agent access from Claude, ChatGPT, Codex, and Cursor' },
+    { name: 'MCP', description: 'Agent access from Claude, Claude Code, ChatGPT, and Codex' },
     { name: 'Better Auth', description: 'Google, GitHub, password, and passkey sign-in' },
     { name: 'Playwright', description: 'End-to-end tests against a local Worker and a fake network' }
 ]
@@ -25,18 +26,20 @@ PostJr is a social media scheduler for creators and small businesses. You write 
 
 ## What it does
 
-- Publishes to X, Bluesky, Mastodon, LinkedIn personal profiles, YouTube Shorts, Discord, Telegram, and Slack. TikTok, Threads, Instagram, and Pinterest are listed as coming soon while each network reviews the app.
+- Publishes to X, Bluesky, Mastodon, LinkedIn personal profiles, YouTube Shorts, Discord, Telegram, and Slack. TikTok, Threads, Instagram, and Pinterest are built, and connecting an account opens once each network approves PostJr's app. PostJr does not publish to Facebook.
 - Gives every network its own preview and its own edits, so a cut-off line or the wrong image shows up before the post goes live.
 - Crops, trims, and compresses images and video in the browser before upload.
 - Shows each network's result on the queue page the moment it lands.
+- Includes webhooks, recurring posts (daily, weekly, or monthly), threads on X, Bluesky, Mastodon, Discord, and Slack, and review links that let a client approve a post without an account.
+- Reads post analytics on X, Bluesky, and Mastodon, and turns new RSS or Atom feed items into drafts.
 - Gives every account a private workspace, with Google, GitHub, password, or passkey sign-in.
 
 ## One API for the web app, agents, and scripts
 
 The web app, the MCP server, and the CLI all call one API. The contract is defined once as an Effect `HttpApi`, and a shared client package derives a typed client from it. A change to the API reaches every client at once, and no client re-implements server logic.
 
-- **REST** lives at `/v1`, described by an OpenAPI file.
-- **MCP** lives at `/mcp`. Claude, Claude Code, Codex, ChatGPT, and Cursor connect with the URL and a browser sign-in, without an API key. Each tool maps to one endpoint, so an agent can check a post against each network's limits, schedule it, wait for it to publish, and delete it from the networks. Settings lists connected agents, and Revoke cuts their access immediately.
+- **REST** lives at `/v1`, described by an [OpenAPI file](https://postjr.com/openapi.json). Scripts use API keys.
+- **MCP** lives at `https://app.postjr.com/mcp` and has [53 tools](https://postjr.com/llms.txt). Claude, Claude Code, Codex, and ChatGPT connect with that address and a browser sign-in, without an API key. Each tool maps to one endpoint, so an agent can check a post against each network's limits, schedule it, wait for it to publish, and delete it from the networks. Settings lists connected agents, and Revoke cuts their access immediately.
 - **CLI** ships on npm as [`postjr`](https://www.npmjs.com/package/postjr). It prints JSON for scripts and agents.
 
 ## How publishing stays reliable
@@ -68,4 +71,6 @@ browser, CLI, MCP client
 
 The Solid 2 app, the REST API, Better Auth, the MCP server, the scheduler, and the queue consumer all run in one Cloudflare Worker. Alchemy 2 declares the Cloudflare resources and runs them locally. The Playwright suite gives each test worker its own local Worker, fake network, account, and receipt file, and keeps screenshots and publication receipts so every run can be checked again.
 
-The source is private. Try PostJr at [postjr.com](https://postjr.com): 7 days free, then plans start at $29 a month.
+PostJr has no team seats, no comment inbox, and no AI post writing, and it posts to personal LinkedIn profiles only, not Company Pages.
+
+The source is private. Try PostJr at [postjr.com](https://postjr.com). Starter is $29 a month for up to 6 accounts, Pro is $49 for 30, and Agency is $99 for 100. Yearly billing costs $279, $470, and $950. The trial lasts 7 days, needs a card, and is charged on day 7.
